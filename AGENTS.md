@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep localized site content and request formatting in one browser-safe module so every language produces matching application text.
+- Keep application data in React state only; use localStorage solely for the language preference to preserve the frontend-only requirement.
