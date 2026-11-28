@@ -4,11 +4,10 @@ import { ArrowRight, Check, Copy, Hammer, Home, KeyRound, MapPin, MessageCircle,
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import hero from "@/assets/montenegro-home.asset.json";
-import { copy, languages, prepareRequest, type Language } from "@/lib/service-copy";
+import { contacts, copy, languages, messengerLinks, prepareRequest, type Language } from "@/lib/service-copy";
 
 const ids = ["services", "process", "geography", "contacts"];
 const icons = [Truck, Hammer, Sofa, KeyRound];
-const contacts: { whatsapp: string; telegram: string } = { whatsapp: "", telegram: "" };
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -44,10 +43,9 @@ function Index() {
     setError(false); setCopied(false); setOpen(true);
   }
   async function copyText() { await navigator.clipboard.writeText(message); setCopied(true); }
-  const text = encodeURIComponent(message);
-  const links: { label: string; href: string }[] = [];
-  if (contacts.whatsapp) links.push({ label: t.wa, href: `https://wa.me/${contacts.whatsapp}?text=${text}` });
-  if (contacts.telegram) links.push({ label: t.tg, href: `https://t.me/${contacts.telegram}?text=${text}` });
+  const requestLinks = messengerLinks(message);
+  const directLinks = messengerLinks();
+  const links = [{ label: t.wa, href: requestLinks.whatsapp }, { label: t.tg, href: requestLinks.telegram }];
 
   return <main className="overflow-hidden">
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-xl">
@@ -73,7 +71,7 @@ function Index() {
 
     <section id="contacts" className="mx-auto grid max-w-7xl gap-10 px-5 py-20 lg:grid-cols-[.8fr_1.2fr]"><SectionTitle label={t.formLabel} title={t.formTitle} text={t.formText} /><form onSubmit={submit} className="grid gap-5 rounded-2xl bg-card p-6 shadow-soft sm:grid-cols-2 sm:p-8"><Field label={t.name}><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t.namePlaceholder} className="input-base" /></Field><Field label={t.contact}><input value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} placeholder={t.contactPlaceholder} className="input-base" /></Field><Field label={t.service} wide><select value={form.service} onChange={(e) => setForm({ ...form, service: Number(e.target.value) })} className="input-base">{t.services.map((s, i) => <option key={s.title} value={i}>{s.title}</option>)}</select></Field><Field label={t.comment} wide><textarea value={form.comment} onChange={(e) => setForm({ ...form, comment: e.target.value })} placeholder={t.commentPlaceholder} rows={5} className="input-base resize-none" /></Field>{error && <p className="text-sm font-bold text-destructive sm:col-span-2">{t.required}</p>}<Button variant="cta" size="xl" className="sm:col-span-2">{t.submit}<Send /></Button><p className="text-center text-xs text-muted-foreground sm:col-span-2">{t.privacy}</p></form></section>
 
-    <footer className="border-t bg-card"><div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between"><div><strong className="font-display text-2xl">{t.brand}</strong><p className="mt-2 text-sm text-muted-foreground">{t.footerText}</p></div><div><p className="font-bold">{t.footerContact}</p><p className="mt-1 text-sm text-muted-foreground">{t.pending}</p></div><div className="flex gap-2"><Button variant="soft" disabled><MessageCircle />WhatsApp</Button><Button variant="soft" disabled><Send />Telegram</Button></div></div><p className="pb-8 text-center text-xs text-muted-foreground">© 2026 {t.brand}. {t.rights}</p></footer>
+    <footer className="border-t bg-card"><div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between"><div><strong className="font-display text-2xl">{t.brand}</strong><p className="mt-2 text-sm text-muted-foreground">{t.footerText}</p></div><div><p className="font-bold">{t.footerContact}</p><a href={directLinks.whatsapp} target="_blank" rel="noreferrer" className="mt-1 block text-sm text-muted-foreground hover:text-primary">{contacts.whatsapp}</a><a href={directLinks.telegram} target="_blank" rel="noreferrer" className="mt-1 block text-sm text-muted-foreground hover:text-primary">{contacts.telegram}</a></div><div className="flex gap-2"><Button asChild variant="soft"><a href={directLinks.whatsapp} target="_blank" rel="noreferrer"><MessageCircle />WhatsApp</a></Button><Button asChild variant="soft"><a href={directLinks.telegram} target="_blank" rel="noreferrer"><Send />Telegram</a></Button></div></div><p className="pb-8 text-center text-xs text-muted-foreground">© 2026 {t.brand}. {t.rights}</p></footer>
 
     <Dialog open={open} onOpenChange={setOpen}><DialogContent className="rounded-2xl"><DialogHeader><span className="mb-3 grid size-12 place-items-center rounded-full bg-secondary text-primary"><Check /></span><DialogTitle className="font-display text-3xl">{t.ready}</DialogTitle><DialogDescription>{t.readyText}</DialogDescription></DialogHeader><pre className="whitespace-pre-wrap rounded-2xl bg-background p-4 font-sans text-sm leading-6">{message}</pre>{links.length ? links.map((link) => <Button asChild key={link.href} variant="cta" size="xl"><a href={link.href} target="_blank" rel="noreferrer">{link.label}</a></Button>) : <p className="text-sm text-muted-foreground">{t.noContacts}</p>}<div className="grid gap-2 sm:grid-cols-2"><Button variant="soft" onClick={copyText}><Copy />{copied ? t.copied : t.copy}</Button><Button variant="outline" className="rounded-full" onClick={() => setOpen(false)}>{t.edit}</Button></div></DialogContent></Dialog>
   </main>;

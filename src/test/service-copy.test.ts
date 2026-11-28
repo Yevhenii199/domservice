@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { copy, prepareRequest } from "@/lib/service-copy";
+import { copy, messengerLinks, prepareRequest } from "@/lib/service-copy";
 
 describe("prepared request", () => {
+  it("addresses WhatsApp requests to +38268656978", () => {
+    const link = new URL(messengerLinks('Заявка & детали').whatsapp);
+    expect(link.origin + link.pathname).toBe('https://wa.me/38268656978');
+    expect(link.searchParams.get('text')).toBe('Заявка & детали');
+    expect(messengerLinks().whatsapp).toBe('https://wa.me/38268656978');
+  });
+  it("addresses Telegram requests to @Yevhenii_Shyianov", () => {
+    const link = new URL(messengerLinks('Заявка & детали').telegram);
+    expect(link.origin + link.pathname).toBe('https://t.me/Yevhenii_Shyianov');
+    expect(link.searchParams.get('text')).toBe('Заявка & детали');
+    expect(messengerLinks().telegram).toBe('https://t.me/Yevhenii_Shyianov');
+  });
   it("uses the selected language and entered details", () => {
     const text = prepareRequest("me", { name: "Ana", contact: "+382", service: 3, comment: "Budva" });
     expect(text).toContain("Vaše ime: Ana");

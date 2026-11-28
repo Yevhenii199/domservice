@@ -1,5 +1,13 @@
 export type Language = 'ru' | 'ua' | 'me';
 export const languages: Language[] = ['ru', 'ua', 'me'];
+export const contacts = { whatsapp: '+38268656978', telegram: '@Yevhenii_Shyianov' };
+export function messengerLinks(message?: string) {
+  const query = message ? `?text=${encodeURIComponent(message)}` : '';
+  return {
+    whatsapp: `https://wa.me/${contacts.whatsapp.replace(/\D/g, '')}${query}`,
+    telegram: `https://t.me/${contacts.telegram.replace(/^@/, '')}${query}`,
+  };
+}
 export const copy = {
   ru: {
     brand: 'Ваш Дом в Черногории', brandShort: 'Ваш Дом', brandTail: 'в Черногории',
