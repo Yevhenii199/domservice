@@ -3,7 +3,6 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, Check, Copy, Hammer, Home, KeyRound, MapPin, MessageCircle, Send, Sofa, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import hero from "@/assets/montenegro-home.asset.json";
 import { contacts, copy, languages, messengerLinks, prepareRequest, type Language } from "@/lib/service-copy";
 
 const ids = ["services", "process", "geography", "contacts"];
@@ -57,7 +56,7 @@ function Index() {
     </header>
 
     <section id="top" className="relative">
-      <img src={hero.url} alt="" className="absolute inset-0 h-full w-full object-cover" /><div className="hero-wash absolute inset-0" />
+      <img src="/montenegro-home.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" /><div className="hero-wash absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-5 py-16 sm:py-20"><div className="max-w-xl"><p className="mb-6 flex items-center gap-2 text-xs font-extrabold text-primary"><MapPin className="size-4 shrink-0" />{t.location}</p><h1 className="whitespace-pre-line font-display text-5xl leading-[1.06] sm:text-7xl">{t.hero}</h1><p className="mt-7 max-w-lg text-lg leading-8 text-muted-foreground">{t.intro}</p><div className="mt-9 flex flex-wrap gap-3"><Button asChild variant="cta" size="xl"><a href="#contacts">{t.apply}<ArrowRight /></a></Button><Button asChild variant="soft" size="xl"><a href="#services">{t.explore}</a></Button></div></div>
       <div className="mt-12 flex flex-wrap gap-x-6 gap-y-3 border-t border-primary/20 pt-6 lg:max-w-xl">{t.trust.map((item) => <p key={item} className="flex gap-2 text-xs font-bold"><Check className="size-4 text-primary" />{item}</p>)}</div>
       <div className="mt-16 inline-flex items-center gap-3 rounded-2xl bg-card/95 p-5 shadow-soft backdrop-blur lg:absolute lg:bottom-10 lg:right-5 lg:mt-0"><span className="grid size-10 place-items-center rounded-full bg-secondary text-primary"><Home /></span><p className="max-w-64 text-sm font-bold">{t.homeTag}</p></div></div>

@@ -31,3 +31,4 @@ use the editor.
 
 - Keep localized site content and request formatting in one browser-safe module so every language produces matching application text.
 - Keep application data in React state only; use localStorage solely for the language preference to preserve the frontend-only requirement.
+- Hero image is served locally from public/ (no /__l5e/ CDN paths) so it works on plain localhost too.
