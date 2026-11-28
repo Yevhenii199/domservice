@@ -2,6 +2,7 @@ export type Language = 'ru' | 'ua' | 'me';
 export const languages: Language[] = ['ru', 'ua', 'me'];
 export const copy = {
   ru: {
+    brand: 'Ваш Дом в Черногории', brandShort: 'Ваш Дом', brandTail: 'в Черногории',
     tagline: 'Забота о вашем доме', nav: ['Услуги', 'Как работаем', 'География', 'Контакты'], quick: 'Обсудить задачу',
     location: 'ПОДГОРИЦА И ПОБЕРЕЖЬЕ ЧЕРНОГОРИИ', hero: 'Ваш дом.\nНаше заботливое\nдело.', intro: 'Переезды, ремонт и забота о недвижимости в Черногории. Поможем с большим и малым — спокойно, аккуратно и по делу.', apply: 'Оставить заявку', explore: 'Смотреть услуги', message: 'Написать нам',
     trust: ['Бережно к вашим вещам', 'Прозрачные договорённости', 'На связи на вашем языке'], homeTag: 'Дома хорошо. Даже когда вы далеко.',
@@ -19,6 +20,7 @@ export const copy = {
     footerText: 'Надёжная помощь. Забота о доме. Черногория.', footerContact: 'Будем на связи', pending: 'Контакты скоро появятся', rights: 'Все права защищены.', request: 'Здравствуйте! Хочу обсудить задачу.', required: 'Укажите имя и контакт.',
   },
   ua: {
+    brand: 'Ваш дім у Чорногорії', brandShort: 'Ваш дім', brandTail: 'у Чорногорії',
     tagline: 'Турбота про ваш дім', nav: ['Послуги', 'Як працюємо', 'Географія', 'Контакти'], quick: 'Обговорити завдання',
     location: 'ПОДГОРИЦЯ ТА УЗБЕРЕЖЖЯ ЧОРНОГОРІЇ', hero: 'Ваш дім.\nНаша турботлива\nсправа.', intro: 'Переїзди, ремонт і турбота про нерухомість у Чорногорії. Допоможемо з великим і малим — спокійно, охайно та по суті.', apply: 'Залишити заявку', explore: 'Переглянути послуги', message: 'Написати нам',
     trust: ['Дбайливо до ваших речей', 'Прозорі домовленості', 'На зв’язку вашою мовою'], homeTag: 'Вдома добре. Навіть коли ви далеко.',
@@ -36,6 +38,7 @@ export const copy = {
     footerText: 'Надійна допомога. Турбота про дім. Чорногорія.', footerContact: 'Будемо на зв’язку', pending: 'Контакти незабаром з’являться', rights: 'Усі права захищено.', request: 'Вітаю! Хочу обговорити завдання.', required: 'Вкажіть ім’я та контакт.',
   },
   me: {
+    brand: 'Vaš dom u Crnoj Gori', brandShort: 'Vaš dom', brandTail: 'u Crnoj Gori',
     tagline: 'Briga o vašem domu', nav: ['Usluge', 'Kako radimo', 'Lokacije', 'Kontakt'], quick: 'Razgovarajmo',
     location: 'PODGORICA I CRNOGORSKO PRIMORJE', hero: 'Vaš dom.\nNaša brižna\nmisija.', intro: 'Selidbe, popravke i briga o nekretninama u Crnoj Gori. Pomažemo u velikim i malim poslovima — mirno, pažljivo i pouzdano.', apply: 'Pošaljite upit', explore: 'Pogledajte usluge', message: 'Pišite nam',
     trust: ['Pažljivo s vašim stvarima', 'Jasni dogovori', 'Govorimo vaš jezik'], homeTag: 'Kod kuće je lijepo. Čak i kada ste daleko.',

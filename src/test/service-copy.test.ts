@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { prepareRequest } from "@/lib/service-copy";
+import { copy, prepareRequest } from "@/lib/service-copy";
 
 describe("prepared request", () => {
   it("uses the selected language and entered details", () => {
@@ -7,6 +7,13 @@ describe("prepared request", () => {
     expect(text).toContain("Vaše ime: Ana");
     expect(text).toContain("Briga o nekretninama");
     expect(text).toContain("O zadatku: Budva");
+  });
+  it("shows the service name in every language", () => {
+    expect(copy.ru.brand).toBe("Ваш Дом в Черногории");
+    expect(copy.ua.brand).toBe("Ваш дім у Чорногорії");
+    expect(copy.me.brand).toBe("Vaš dom u Crnoj Gori");
+    expect(copy.ru.brandShort).toBe("Ваш Дом");
+    expect(copy.me.brandTail).toBe("u Crnoj Gori");
   });
   it("prepares a Russian application with the chosen moving service", () => {
     expect(prepareRequest("ru", { name: "Иван", contact: "@ivan", service: 0, comment: "Тиват" })).toContain("Выберите услугу: Переезды");

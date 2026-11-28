@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Doma — помощь по дому в Черногории" },
+      { title: "Ваш Дом в Черногории — забота о доме, переезды и ремонт" },
       { name: "description", content: "Переезды, ремонт и уход за недвижимостью в Черногории." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
